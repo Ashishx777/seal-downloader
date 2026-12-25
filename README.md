@@ -2,6 +2,14 @@
 
 A Windows desktop app (and local web app) for downloading video and audio with [yt-dlp](https://github.com/yt-dlp/yt-dlp). The design follows the [Seal Android app](https://github.com/JunkFood02/Seal) by JunkFood02, and the code is based on [Seal Web App](https://github.com/sh13y/Seal-Web-App) by sh13y. It is not affiliated with either project.
 
+## Credits
+
+All credit for the original work goes to its creators:
+
+- **[JunkFood02](https://github.com/JunkFood02)** created [Seal](https://github.com/JunkFood02/Seal), the Android app whose idea and design this project follows.
+- **[sh13y](https://github.com/sh13y)** created [Seal Web App](https://github.com/sh13y/Seal-Web-App), the code this project started from.
+- The **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** team makes the download engine.
+
 <p>
   <img src="docs/home.png" alt="Main window" height="420">
   <img src="docs/mini.png" alt="Mini window" width="360">

@@ -25,4 +25,4 @@ nsis:
   perMachine: false
   createDesktopShortcut: true
   shortcutName: Seal Downloader
-  artifactName: Seal-Downloader-Setup-${version}.${ext}
+  artifactName: Seal-Desktop-Installer-${version}.${ext}

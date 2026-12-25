@@ -1,0 +1,61 @@
+# Builds the Windows installer and publishes it when a version tag such as v1.1.1 is pushed
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the bundled programs
+        shell: pwsh
+        run: |
+          # Exact versions listed in licenses/README.md, checked by hash
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          New-Item -ItemType Directory desktop-bin, tools | Out-Null
+          Invoke-WebRequest https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe -OutFile desktop-bin/yt-dlp.exe
+          Invoke-WebRequest https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.zip -OutFile tools/deno.zip
+          Invoke-WebRequest https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip -OutFile tools/ffmpeg.zip
+          Expand-Archive tools/deno.zip desktop-bin
+          Expand-Archive tools/ffmpeg.zip tools/ffmpeg
+          Copy-Item tools/ffmpeg/*/bin/ffmpeg.exe, tools/ffmpeg/*/bin/ffprobe.exe desktop-bin
+          $expected = @{
+            'deno.exe'    = '428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2'
+            'ffmpeg.exe'  = '3ab4a9c404504ebff6662d6a48661db952f88ee7fb7d5949a711cad7a763b2cf'
+            'ffprobe.exe' = 'ff181a5b52664aae7a9f673c3a718440706b33511e8a3e38064ff4f21f1a7bed'
+            'yt-dlp.exe'  = '4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6'
+          }
+          foreach ($name in $expected.Keys) {
+            if ((Get-FileHash "desktop-bin/$name").Hash -ne $expected[$name]) { throw "Unexpected file: $name" }
+          }
+      - name: Install packages
+        shell: bash
+        run: |
+          # node-pty is unused and its install script needs a C++ compiler
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix client --no-audit --no-fund
+      - name: Build the installer
+        shell: bash
+        env:
+          CI: 'false'
+          GENERATE_SOURCEMAP: 'false'
+        run: |
+          npm run build
+          npx electron-builder --win --publish never
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          file=$(ls Seal-Desktop-Installer-*.exe)
+          { cat ../.github/release-notes.md; echo; echo "**SHA-256:** \`$(sha256sum "$file" | cut -d' ' -f1)\`"; } > notes.md
+          gh release create "$GITHUB_REF_NAME" "$file" --title "Seal Desktop Installer ${GITHUB_REF_NAME#v}" --notes-file notes.md

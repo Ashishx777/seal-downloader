@@ -128,7 +128,7 @@ const SettingsPage: React.FC<Props> = ({ onBack, settings, onSettings, dark }) =
             busy={updating}
             onClick={update}
           />
-          <Row icon={<InfoOutlined />} title="About" text={`Seal Downloader ${info?.version || ''}, based on Seal by JunkFood02`} />
+          <Row icon={<InfoOutlined />} title="About" text={`Seal Downloader ${info?.version || ''}, based on Seal by JunkFood02 and Seal Web App by sh13y`} />
         </>
       )}
     </>
