@@ -4,7 +4,7 @@ A Windows desktop app (and local web app) for downloading video and audio with [
 
 ## Credits
 
-All credit for the original work goes to its creators:
+This desktop version is made by **[Ashishx777](https://github.com/Ashishx777)**. All credit for the original work goes to its creators:
 
 - **[JunkFood02](https://github.com/JunkFood02)** created [Seal](https://github.com/JunkFood02/Seal), the Android app whose idea and design this project follows.
 - **[sh13y](https://github.com/sh13y)** created [Seal Web App](https://github.com/sh13y/Seal-Web-App), the code this project started from.

@@ -1,10 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { OpenInFull, PictureInPictureAlt, PushPin, PushPinOutlined } from '@mui/icons-material';
+import { useMediaQuery } from '@mui/material';
+import { OpenInFull, PictureInPictureAlt, PushPin, PushPinOutlined, SettingsOutlined, SubscriptionsOutlined } from '@mui/icons-material';
 import { desktop, View } from '../api';
+import { MINI_QUERY } from './common';
 import SealLogo from './SealLogo';
 
 // Drag area with the window tools. Windows draws minimise, maximise and close beside it.
-const TitleBar: React.FC<{ onMini: () => void }> = ({ onMini }) => {
+const TitleBar: React.FC<{
+  isHome: boolean;
+  goHome: () => void;
+  openSettings: () => void;
+  openDownloads: () => void;
+}> = ({ isHome, goHome, openSettings, openDownloads }) => {
+  const tiny = useMediaQuery(MINI_QUERY);
   const [view, setView] = useState<View>({ mini: false, onTop: false });
 
   useEffect(() => {
@@ -12,7 +20,7 @@ const TitleBar: React.FC<{ onMini: () => void }> = ({ onMini }) => {
   }, []);
 
   const toggleMini = async () => {
-    if (!view.mini) onMini();
+    if (!view.mini) goHome();
     setView(await desktop!.setMini(!view.mini));
   };
   const pinLabel = view.onTop ? 'Stop keeping on top' : 'Keep on top of other windows';
@@ -36,6 +44,16 @@ const TitleBar: React.FC<{ onMini: () => void }> = ({ onMini }) => {
       <button type="button" aria-label={miniLabel} title={miniLabel} onClick={toggleMini}>
         {view.mini ? <OpenInFull sx={{ fontSize: 16 }} /> : <PictureInPictureAlt sx={{ fontSize: 17 }} />}
       </button>
+      {tiny && isHome && (
+        <>
+          <button type="button" aria-label="Settings" title="Settings" onClick={openSettings}>
+            <SettingsOutlined sx={{ fontSize: 17 }} />
+          </button>
+          <button type="button" aria-label="Downloads" title="Downloads" onClick={openDownloads}>
+            <SubscriptionsOutlined sx={{ fontSize: 17 }} />
+          </button>
+        </>
+      )}
     </div>
   );
 };

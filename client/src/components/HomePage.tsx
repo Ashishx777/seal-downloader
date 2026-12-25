@@ -7,7 +7,7 @@ import {
 import {
   audioFormats, cancelDownload, desktop, Download, errorText, qualities, Settings, startDownload
 } from '../api';
-import { ChipRow, isActive, Sheet, statusText, Thumbnail } from './common';
+import { ChipRow, isActive, MINI_QUERY, Sheet, statusText, Thumbnail } from './common';
 import MiniHome from './MiniHome';
 import SealLogo from './SealLogo';
 
@@ -61,7 +61,7 @@ const HomePage: React.FC<Props> = ({ settings, onSettings, downloads, onDismiss,
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
   const [sheetOpen, setSheetOpen] = useState(false);
-  const tiny = useMediaQuery('(max-height: 260px)'); // same height as in index.css
+  const tiny = useMediaQuery(MINI_QUERY);
   const activeCount = downloads.filter(isActive).length;
 
   const insert = useCallback((text: string) => {

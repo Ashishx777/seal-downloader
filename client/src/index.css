@@ -119,7 +119,7 @@ h3.section { font-size: 14px; font-weight: 500; color: var(--primary); margin: 2
   .sheet.MuiPaper-root { padding-left: 16px; padding-right: 16px; }
   .swatch { width: 54px; height: 54px; }
 }
-@media (max-width: 320px) { .titlebar-name { display: none; } }
+@media (max-width: 320px) { .titlebar-name, .titlebar > svg { display: none; } }
 
 /* Short windows: buttons move beside the link box and everything tightens up */
 @media (max-height: 560px) {
@@ -149,7 +149,7 @@ h3.section { font-size: 14px; font-weight: 500; color: var(--primary); margin: 2
   .fab { flex: 1; height: 44px; }
 }
 
-/* Mini window (MiniHome.tsx, shown at the same height limit) */
+/* Mini layout (MiniHome.tsx) */
 .page:has(.mini) { padding: 2px 12px 12px; overflow: hidden; }
 .mini { height: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .mini > * { flex: none; box-sizing: border-box; }
@@ -174,7 +174,13 @@ h3.section { font-size: 14px; font-weight: 500; color: var(--primary); margin: 2
   border-radius: 12px; background: var(--card); font-size: 12px; line-height: 1.35;
 }
 .mini-status.failed { padding: 0 12px; }
-.mini-status.hint { justify-content: center; background: none; color: var(--muted); }
+.mini > .mini-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: none; }
+.mini-list .mini-status { flex: none; }
+.mini > .mini-hint {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  text-align: center; font-size: 12px; color: var(--muted);
+}
+@media (max-height: 290px) { .mini-hint svg { display: none; } }
 .mini-open { flex: 1; min-width: 0; height: 100%; gap: 10px; padding: 0; }
 .mini-open:disabled { cursor: default; color: inherit; }
 .mini-open .thumb { width: 64px; height: 100%; aspect-ratio: auto; flex: none; }

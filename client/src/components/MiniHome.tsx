@@ -2,6 +2,7 @@ import React from 'react';
 import { Close, ContentPaste, ErrorOutline, FileDownloadOutlined } from '@mui/icons-material';
 import { audioFormats, cancelDownload, desktop, Download, qualities, Settings } from '../api';
 import { isActive, statusText, Thumbnail } from './common';
+import SealLogo from './SealLogo';
 
 interface Props {
   url: string;
@@ -15,13 +16,45 @@ interface Props {
   onDismiss: (id: string) => void;
 }
 
-// The whole home page in a window about 200 pixels high
+const MiniDownload: React.FC<{ download: Download; onDismiss: () => void }> = ({ download: d, onDismiss }) => {
+  const active = isActive(d);
+  const closeLabel = active ? 'Cancel download' : 'Dismiss';
+  return (
+    <div className="mini-status" title={d.error || d.title || d.url}>
+      <button
+        type="button"
+        className="mini-open"
+        disabled={d.status !== 'completed' || !desktop}
+        onClick={() => desktop?.openFile(d.filename)}
+      >
+        <Thumbnail src={d.thumbnail} audio={d.audioOnly} iconSize={20} />
+        <span className="grow">
+          <span className="mini-title">{d.title || d.url}</span>
+          <span className={d.status === 'error' ? 'mini-detail failed' : 'mini-detail'}>
+            {d.status === 'completed' && desktop ? 'Done · click to open' : statusText(d)}
+          </span>
+        </span>
+      </button>
+      <button
+        type="button"
+        className="mini-close"
+        aria-label={closeLabel}
+        title={closeLabel}
+        onClick={() => (active ? cancelDownload(d.id).catch(() => {}) : onDismiss())}
+      >
+        <Close sx={{ fontSize: 18 }} />
+      </button>
+      {active && <span className="mini-progress" style={{ width: `${d.progress}%` }} />}
+    </div>
+  );
+};
+
+// The home page for small windows
 const MiniHome: React.FC<Props> = ({
   url, onUrl, error, onPaste, onStart, settings, onSettings, downloads, onDismiss
 }) => {
-  const active = downloads.filter(isActive);
-  const current = active[0] || downloads[0];
-  const others = active.length - 1;
+  // Running downloads first. A taller window shows more of the list.
+  const list = [...downloads.filter(isActive), ...downloads.filter((d) => !isActive(d))];
 
   return (
     <div className="mini">
@@ -64,38 +97,19 @@ const MiniHome: React.FC<Props> = ({
         </button>
       </div>
 
-      {error ? (
+      {error && (
         <div className="mini-status failed" role="alert"><ErrorOutline fontSize="small" /><span className="grow">{error}</span></div>
-      ) : current ? (
-        <div className="mini-status" title={current.error || current.title || current.url}>
-          <button
-            type="button"
-            className="mini-open"
-            disabled={current.status !== 'completed' || !desktop}
-            onClick={() => desktop?.openFile(current.filename)}
-          >
-            <Thumbnail src={current.thumbnail} audio={current.audioOnly} iconSize={20} />
-            <span className="grow">
-              <span className="mini-title">{current.title || current.url}</span>
-              <span className={current.status === 'error' ? 'mini-detail failed' : 'mini-detail'}>
-                {current.status === 'completed' && desktop ? 'Done · click to open' : statusText(current)}
-                {others > 0 && ` · ${others} more`}
-              </span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className="mini-close"
-            aria-label={isActive(current) ? 'Cancel download' : 'Dismiss'}
-            title={isActive(current) ? 'Cancel download' : 'Dismiss'}
-            onClick={() => (isActive(current) ? cancelDownload(current.id).catch(() => {}) : onDismiss(current.id))}
-          >
-            <Close sx={{ fontSize: 18 }} />
-          </button>
-          {isActive(current) && <span className="mini-progress" style={{ width: `${current.progress}%` }} />}
+      )}
+      {list.length > 0 && (
+        <div className="mini-list">
+          {list.map((d) => <MiniDownload key={d.id} download={d} onDismiss={() => onDismiss(d.id)} />)}
         </div>
-      ) : (
-        <div className="mini-status hint">Copy a link in any app, then press paste</div>
+      )}
+      {!error && list.length === 0 && (
+        <div className="mini-hint">
+          <SealLogo size={96} />
+          <span>Copy a link in any app, then press paste</span>
+        </div>
       )}
     </div>
   );

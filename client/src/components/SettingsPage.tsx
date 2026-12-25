@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { CircularProgress, Switch } from '@mui/material';
 import {
-  AudiotrackOutlined, Check, DarkModeOutlined, FolderOutlined, InfoOutlined, SystemUpdateAlt, TuneOutlined
+  AudiotrackOutlined, Check, CodeOutlined, DarkModeOutlined, FavoriteBorder, FolderOutlined, InfoOutlined,
+  PersonOutline, SystemUpdateAlt, TuneOutlined
 } from '@mui/icons-material';
-import { audioFormats, desktop, qualities, Settings } from '../api';
+import { audioFormats, desktop, openLink, qualities, Settings } from '../api';
 import { getScheme, paletteNames } from '../theme';
 import { ChipRow, PageHeader } from './common';
 import SealLogo from './SealLogo';
@@ -128,9 +129,29 @@ const SettingsPage: React.FC<Props> = ({ onBack, settings, onSettings, dark }) =
             busy={updating}
             onClick={update}
           />
-          <Row icon={<InfoOutlined />} title="About" text={`Seal Downloader ${info?.version || ''}, based on Seal by JunkFood02 and Seal Web App by sh13y`} />
         </>
       )}
+
+      <h3 className="section">About</h3>
+      <Row icon={<InfoOutlined />} title="Seal Downloader" text={desktop ? `Version ${info?.version || '…'}` : 'Web version'} />
+      <Row
+        icon={<PersonOutline />}
+        title="Made by Ashishx777"
+        text="View this project on GitHub"
+        onClick={() => openLink('https://github.com/Ashishx777/seal-downloader')}
+      />
+      <Row
+        icon={<FavoriteBorder />}
+        title="Original Seal app by JunkFood02"
+        text="The idea and design come from Seal for Android"
+        onClick={() => openLink('https://github.com/JunkFood02/Seal')}
+      />
+      <Row
+        icon={<CodeOutlined />}
+        title="Seal Web App by sh13y"
+        text="The code this app started from"
+        onClick={() => openLink('https://github.com/sh13y/Seal-Web-App')}
+      />
     </>
   );
 };

@@ -61,7 +61,14 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      {desktop && <TitleBar onMini={goHome} />}
+      {desktop && (
+        <TitleBar
+          isHome={page === 'home'}
+          goHome={goHome}
+          openSettings={() => setPage('settings')}
+          openDownloads={() => setPage('downloads')}
+        />
+      )}
       <main className="page" key={page}>
         {page === 'home' && (
           <HomePage

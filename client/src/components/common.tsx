@@ -3,6 +3,9 @@ import { Drawer, IconButton } from '@mui/material';
 import { ArrowBack, AudiotrackOutlined, Check, MovieOutlined } from '@mui/icons-material';
 import { Download, imageUrl } from '../api';
 
+// Windows this short show the mini layout (MiniHome.tsx)
+export const MINI_QUERY = '(max-height: 430px)';
+
 export const isActive = (d: Download) => ['starting', 'downloading', 'processing'].includes(d.status);
 
 export const statusText = (d: Download) => {
