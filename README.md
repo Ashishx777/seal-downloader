@@ -1,6 +1,36 @@
-# Seal Web App
+# Seal Downloader
 
-A modern web-based video/audio downloader interface for yt-dlp, inspired by and based on the [Seal Android app](https://github.com/JunkFood02/Seal) by JunkFood02. This application provides a user-friendly web interface for downloading videos and audio from YouTube, Vimeo, and many other supported platforms.
+A Windows desktop app (and local web app) for downloading video and audio with [yt-dlp](https://github.com/yt-dlp/yt-dlp). The design follows the [Seal Android app](https://github.com/JunkFood02/Seal) by JunkFood02, and the code is based on [Seal Web App](https://github.com/sh13y/Seal-Web-App) by sh13y. It is not affiliated with either project.
+
+<p>
+  <img src="docs/home.png" alt="Main window" height="420">
+  <img src="docs/mini.png" alt="Mini window" width="360">
+</p>
+
+## Desktop app
+
+Download the installer from [Releases](../../releases/latest). It is not code-signed, so Windows may show an "unknown publisher" warning.
+
+- Seal-style interface with four color themes and dark mode
+- Mini window that floats above other apps, for pasting links while you browse
+- Video up to the best available quality, or audio as MP3, M4A, FLAC, WAV or OGG
+- Downloads library with thumbnails and filters
+- Only reachable from your own PC
+
+Build the Windows installer (needs Node.js, and yt-dlp, Deno and ffmpeg installed, for example with winget):
+
+```bash
+npm run install:all
+npm run desktop:build
+```
+
+The installer appears in `dist/`. It bundles yt-dlp, Deno and ffmpeg, so the PC it is installed on needs nothing else. Use `npm run desktop` to run the app without packaging it.
+
+The bundled programs keep their own licenses, listed in [licenses](licenses/README.md).
+
+## Web version
+
+On Windows, build once with `npm run build`, then double-click `start-windows.cmd`. The sections below describe the original web app setup.
 
 ## Features
 

@@ -78,3 +78,9 @@ pids
 
 # Socket.io
 .socket.io/
+
+# Bundled desktop tools
+/desktop-bin/
+
+# Download history and settings
+/data/

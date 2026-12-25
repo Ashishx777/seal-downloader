@@ -1,0 +1,28 @@
+appId: com.sealwebapp.desktop
+productName: Seal Downloader
+extraMetadata:
+  main: electron/main.js
+directories:
+  output: dist
+npmRebuild: false
+files:
+  - package.json
+  - electron/**
+  - server/**
+  - client/build/**
+  - "!node_modules/node-pty/**"
+extraResources:
+  # yt-dlp, deno, ffmpeg and ffprobe, collected by scripts/collect-tools.js
+  - from: desktop-bin
+    to: bin
+  - from: licenses
+    to: licenses
+win:
+  target: nsis
+  icon: electron/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  shortcutName: Seal Downloader
+  artifactName: Seal-Downloader-Setup-${version}.${ext}
